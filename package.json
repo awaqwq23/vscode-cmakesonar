@@ -1,0 +1,109 @@
+{
+  "name": "cmakesonar-vscode",
+  "displayName": "CMakeSonar",
+  "description": "Diagnose CMake files with CMakeSonar",
+  "version": "0.1.0",
+  "publisher": "awaqwq233",
+  "license": "MIT",
+  "homepage": "https://github.com/awaqwq23/vscode-cmakesonar",
+  "bugs": {
+    "url": "https://github.com/awaqwq23/vscode-cmakesonar/issues"
+  },
+  "keywords": [
+    "cmake",
+    "linter",
+    "static-analysis",
+    "diagnostics",
+    "sonar"
+  ],
+  "galleryBanner": {
+    "color": "#1E1E1E",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/awaqwq23/vscode-cmakesonar.git"
+  },
+  "markdown": "github",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:cmake"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cmakeSonar.analyzeCurrentFile",
+        "title": "CMakeSonar: Analyze Current File"
+      },
+      {
+        "command": "cmakeSonar.analyzeWorkspace",
+        "title": "CMakeSonar: Analyze Workspace"
+      },
+      {
+        "command": "cmakeSonar.showOutput",
+        "title": "CMakeSonar: Show Output"
+      }
+    ],
+    "configuration": {
+      "title": "CMakeSonar",
+      "properties": {
+        "cmakeSonar.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Python command/path used to run CMakeSonar analyzer"
+        },
+        "cmakeSonar.analyzerScriptPath": {
+          "type": "string",
+          "default": "./bundled/python/cmakesonar_vscode_analyze.py",
+          "description": "Path to analyzer script, relative to extension folder or absolute"
+        },
+        "cmakeSonar.runOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run diagnostics when saving CMake files"
+        },
+        "cmakeSonar.runOnOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run diagnostics when opening CMake files"
+        },
+        "cmakeSonar.incrementalWorkspaceAnalysis": {
+          "type": "boolean",
+          "default": true,
+          "description": "When running Analyze Workspace, only analyze files changed since last analysis"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "sync:analyzer": "node scripts/sync-analyzer.js",
+    "compile": "npm run sync:analyzer && tsc -p .",
+    "watch": "npm run sync:analyzer && tsc -w -p .",
+    "clean": "node -e \"for (const dir of ['out', 'bundled/python']) require('node:fs').rmSync(dir, {recursive:true, force:true})\"",
+    "test": "npm run compile && node --test test/extension.test.cjs",
+    "test:host": "npm run compile && node test/run-host.cjs",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --no-dependencies",
+    "build:vsix": "npm run package",
+    "publish:marketplace": "vsce publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "20.x",
+    "@types/vscode": "1.90.0",
+    "typescript": "5.9.3",
+    "@vscode/vsce": "4.1.1"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  }
+}

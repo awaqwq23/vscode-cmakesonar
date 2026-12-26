@@ -1,0 +1,10 @@
+**/*
+!package.json
+!README.md
+!PUBLISHING.md
+!CHANGELOG.md
+!LICENSE.txt
+!out/extension.js
+!out/extension.js.map
+!bundled/python/**/*.py
+!bundled/python/*.py

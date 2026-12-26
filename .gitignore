@@ -1,0 +1,15 @@
+node_modules/
+out/
+bundled/
+*.vsix
+*.vsixmanifest
+*.log
+.vscode-test/
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.DS_Store
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
