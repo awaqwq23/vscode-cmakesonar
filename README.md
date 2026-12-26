@@ -2,7 +2,7 @@
 
 在 VS Code 的「问题」面板中查看 `CMakeLists.txt` 和 `*.cmake` 的分析结果。扩展会在打开、保存文件时调用随包附带的 Python 分析器，也可以扫描整个工作区。
 
-[扩展市场](https://marketplace.visualstudio.com/items?itemName=awaqwq233.cmakesonar-vscode) · [原分析器项目](https://github.com/hhtdgit/CMakeSonar) · [重建与验证记录](PUBLISHING.md)
+[扩展市场](https://marketplace.visualstudio.com/items?itemName=awaqwq233.cmakesonar-vscode) · [CMakeSonar 分析器](https://github.com/hhtdgit/CMakeSonar) · [测试、打包与发布](PUBLISHING.md)
 
 ## 使用
 
@@ -36,9 +36,9 @@ npm run build:vsix
 | --- | --- |
 | `src/extension.ts` | 命令注册、事件监听、过期结果过滤、诊断发布与增量扫描 |
 | `python/cmakesonar_vscode_analyze.py` | 接收文件路径，输出包含诊断的 JSON |
-| `python/cmakesonar/` | 从公开 VSIX 提取的 Python 分析器 |
+| `python/cmakesonar/` | 解析 CMake 代码、构建控制流图并分析类型约束 |
 | `scripts/sync-analyzer.js` | 将 Python 源码复制到打包目录 |
-| `test/` | 命令行测试、真实宿主测试和原版对照检查 |
+| `test/` | 命令行测试、扩展宿主测试和 VSIX 文件比对 |
 | `out/`、`bundled/python/` | 编译和同步生成的文件，修改请回到源目录 |
 
 ## 配置

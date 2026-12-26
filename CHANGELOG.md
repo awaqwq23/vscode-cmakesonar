@@ -1,10 +1,14 @@
 # Changelog
 
-## 0.1.0 (reconstructed)
+## Unreleased
 
-- Restore the TypeScript project from the published VSIX.
-- Bundle the original Python sources within this repository.
-- Add workspace trust protection, build checks and extension host tests.
+- Require a trusted workspace before running the analyzer.
+- Add build checks, extension host tests and a VSIX comparison tool.
+
+## 0.1.0
+
+- Bundle the Python analyzer with the extension.
+- Ignore stale diagnostics when a newer analysis starts for the same file.
 
 ## 0.0.1
 
